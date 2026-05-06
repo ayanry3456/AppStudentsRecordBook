@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#4D55F6">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginHorizontal="31dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="25dp"
+            android:text="Регистрация"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp"
+            android:gravity="center"
+            android:fontFamily="sans-serif-medium" />
+
+        <EditText
+            android:id="@+id/etRegisterLogin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:paddingVertical="14dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:hint="Придумайте логин"
+            android:textColorHint="#A0ABFF"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:background="@drawable/rounded_edittext"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/etRegisterPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:paddingVertical="14dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:hint="Придумайте пароль"
+            android:textColorHint="#A0ABFF"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:inputType="textPassword"
+            android:background="@drawable/rounded_edittext" />
+
+        <EditText
+            android:id="@+id/etConfirmPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="42dp"
+            android:paddingVertical="14dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:hint="Повторите пароль"
+            android:textColorHint="#A0ABFF"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:inputType="textPassword"
+            android:background="@drawable/rounded_edittext" />
+
+        <Button
+            android:id="@+id/btnRegisterSubmit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="26dp"
+            android:paddingHorizontal="32dp"
+            android:paddingVertical="12dp"
+            android:text="Зарегистрироваться"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:background="@drawable/rounded_button" />
+
+        <TextView
+            android:id="@+id/btnBackToLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:clickable="true"
+            android:focusable="true"
+            android:minHeight="48dp"
+            android:padding="8dp"
+            android:text="Назад"
+            android:textColor="#A0ABFF"
+            android:textSize="20sp" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

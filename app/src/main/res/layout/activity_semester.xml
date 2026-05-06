@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#4D55F6">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:padding="16dp">
+        
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/settings_icon"
+            android:scaleType="centerInside"
+            android:background="@drawable/rounded_button"
+            android:padding="10dp"
+            android:contentDescription="Настройки" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginHorizontal="22dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Добро пожаловать! \nВыберите семестр"
+            android:textColor="#FFFFFF"
+            android:textSize="27sp"
+            android:gravity="center"
+            android:paddingVertical="20dp"
+            android:layout_marginBottom="27dp" />
+
+        <Button
+            android:id="@+id/btnSemester1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="21dp"
+            android:paddingVertical="25dp"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="1 семестр"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:gravity="center_vertical|start"
+            android:textAlignment="textStart"
+            android:background="@drawable/rounded_button_outline" />
+
+        <Button
+            android:id="@+id/btnSemester2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="40dp"
+            android:paddingVertical="25dp"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="2 семестр"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:gravity="center_vertical|start"
+            android:textAlignment="textStart"
+            android:background="@drawable/rounded_button_outline" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="5" />
+
+</LinearLayout>
