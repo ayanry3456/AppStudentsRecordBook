@@ -1,9 +1,9 @@
 package ru.sablina.appstudentsrecordbook.adapter
 
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import ru.sablina.appstudentsrecordbook.SubjectsActivity
 import ru.sablina.appstudentsrecordbook.data.Subject
 import ru.sablina.appstudentsrecordbook.databinding.ItemSubjectBinding
 
@@ -23,24 +23,25 @@ class SubjectsAdapter(
 
         holder.itemView.setOnClickListener {
             onItemClick(subject)
+            if (holder.itemView.context is SubjectsActivity) {
+                (holder.itemView.context as SubjectsActivity).setSelectedSubject(subject.id)
+            }
         }
     }
 
     override fun getItemCount(): Int = subjects.size
+
     fun updateList(newList: List<Subject>) {
         subjects = newList
         notifyDataSetChanged()
     }
 
     inner class ViewHolder(private val binding: ItemSubjectBinding) : RecyclerView.ViewHolder(binding.root) {
-
         fun bind(subject: Subject) {
             binding.tvSubjectName.text = subject.name
             binding.tvTeacher.text = subject.teacher
             binding.tvGradeType.text = subject.gradeType
             binding.tvGrade.text = subject.grade
-
-            Log.d("SubjectsAdapter", "Привязано: ${subject.name} -> ${subject.grade}")
         }
     }
 }

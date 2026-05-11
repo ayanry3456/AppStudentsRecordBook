@@ -10,8 +10,20 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="end"
+        android:layout_marginTop="20dp"
         android:padding="16dp">
-        
+
+        <ImageButton
+            android:id="@+id/btnStats"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/stats_icon"
+            android:scaleType="centerInside"
+            android:background="@drawable/rounded_button"
+            android:padding="10dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="Статистика" />
+
         <ImageButton
             android:id="@+id/btnSettings"
             android:layout_width="48dp"
@@ -24,27 +36,39 @@
 
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/tvGreeting"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Добро пожаловать!"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="60dp"
+        android:layout_marginBottom="40dp" />
+
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Выберите семестр"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:gravity="center"
+        android:paddingVertical="20dp"
+        android:layout_marginBottom="24dp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_marginHorizontal="22dp">
-
-        <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Добро пожаловать! \nВыберите семестр"
-            android:textColor="#FFFFFF"
-            android:textSize="27sp"
-            android:gravity="center"
-            android:paddingVertical="20dp"
-            android:layout_marginBottom="27dp" />
+        android:layout_marginHorizontal="32dp">
 
         <Button
             android:id="@+id/btnSemester1"

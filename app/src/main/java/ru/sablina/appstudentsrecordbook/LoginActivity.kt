@@ -1,33 +1,27 @@
 package ru.sablina.appstudentsrecordbook
 
-import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import ru.sablina.appstudentsrecordbook.data.DatabaseHelper
-import ru.sablina.appstudentsrecordbook.utils.ThemeManager
 import android.content.Intent
-import android.content.SharedPreferences
+import android.os.Bundle
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import ru.sablina.appstudentsrecordbook.data.DatabaseHelper
 import ru.sablina.appstudentsrecordbook.databinding.ActivityLoginBinding
+import ru.sablina.appstudentsrecordbook.utils.ThemeManager
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
     private lateinit var dbHelper: DatabaseHelper
-    private lateinit var prefs: SharedPreferences
 
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeManager.applyTheme(this)
         super.onCreate(savedInstanceState)
-
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         dbHelper = DatabaseHelper(this)
-        prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
 
+        val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
         val savedUserId = prefs.getInt("current_user_id", -1)
         if (savedUserId != -1) {
             startActivity(Intent(this, SemesterActivity::class.java))
@@ -45,7 +39,6 @@ class LoginActivity : AppCompatActivity() {
             }
 
             val passwordHash = password
-
             val userId = dbHelper.loginUser(login, passwordHash)
 
             if (userId != -1) {

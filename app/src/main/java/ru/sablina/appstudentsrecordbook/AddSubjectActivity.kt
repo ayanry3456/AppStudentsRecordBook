@@ -15,8 +15,7 @@ class AddSubjectActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddSubjectBinding
     private lateinit var dbHelper: DatabaseHelper
 
-    private var currentUserId: Int = -1
-    private var editingSubjectId: Int = -1   // -1 = новый предмет, иначе редактируем
+    private var editingSubjectId: Int = -1
     private var currentSemester: Int = 1
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,21 +26,19 @@ class AddSubjectActivity : AppCompatActivity() {
 
         dbHelper = DatabaseHelper(this)
 
-        val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
-        currentUserId = prefs.getInt("current_user_id", -1)
-
         editingSubjectId = intent.getIntExtra("subject_id", -1)
         currentSemester = intent.getIntExtra("semester", 1)
 
         if (editingSubjectId != -1) {
-            binding.tvTitle.text = "Редактирование дисциплины"
-            binding.btnDelete.visibility = android.view.View.VISIBLE
             loadSubjectForEditing()
+            binding.tvTitle.text = "Редактирование дисциплины"
+            binding.btnDelete.visibility = View.VISIBLE
         } else {
             binding.tvTitle.text = "Добавление дисциплины"
-            binding.btnDelete.visibility = android.view.View.GONE
+            binding.btnDelete.visibility = View.GONE
         }
 
+        // Обработчик переключения типа аттестации
         binding.rgGradeType.setOnCheckedChangeListener { _, checkedId ->
             when (checkedId) {
                 R.id.rbExam -> {
@@ -72,27 +69,37 @@ class AddSubjectActivity : AppCompatActivity() {
     }
 
     private fun loadSubjectForEditing() {
-        val allSubjects = dbHelper.getSubjects(currentUserId, 1) + dbHelper.getSubjects(currentUserId, 2)
-        val subject = allSubjects.find { it.id == editingSubjectId }
-
+        val subject = dbHelper.getSubjectById(editingSubjectId)
         if (subject != null) {
             binding.etName.setText(subject.name)
             binding.etTeacher.setText(subject.teacher)
             currentSemester = subject.semester
 
-            if (subject.gradeType == "экзамен") {
-                binding.rbExam.isChecked = true
-                when (subject.grade) {
-                    "5" -> binding.grade5.isChecked = true
-                    "4" -> binding.grade4.isChecked = true
-                    "3" -> binding.grade3.isChecked = true
-                    "2" -> binding.grade2.isChecked = true
+            when (subject.gradeType) {
+                "экзамен" -> {
+                    binding.rbExam.isChecked = true
+                    when (subject.grade) {
+                        "5" -> binding.grade5.isChecked = true
+                        "4" -> binding.grade4.isChecked = true
+                        "3" -> binding.grade3.isChecked = true
+                        "2" -> binding.grade2.isChecked = true
+                    }
                 }
-            } else {
-                binding.rbCredit.isChecked = true
-                when (subject.grade) {
-                    "Зачтено" -> binding.creditPassed.isChecked = true
-                    "Не зачтено" -> binding.creditFailed.isChecked = true
+                "зачёт" -> {
+                    binding.rbCredit.isChecked = true
+                    when (subject.grade) {
+                        "Зачтено" -> binding.creditPassed.isChecked = true
+                        "Не зачтено" -> binding.creditFailed.isChecked = true
+                    }
+                }
+                "практика" -> {
+                    binding.rbPractice.isChecked = true
+                    when (subject.grade) {
+                        "5" -> binding.practiceGrade5.isChecked = true
+                        "4" -> binding.practiceGrade4.isChecked = true
+                        "3" -> binding.practiceGrade3.isChecked = true
+                        "2" -> binding.practiceGrade2.isChecked = true
+                    }
                 }
             }
         }
@@ -121,11 +128,9 @@ class AddSubjectActivity : AppCompatActivity() {
             }
         }
 
-        var grade = ""
-
-        when {
-            gradeType == "экзамен" -> {
-                grade = when {
+        val grade = when {
+            binding.rbExam.isChecked -> {
+                when {
                     binding.grade5.isChecked -> "5"
                     binding.grade4.isChecked -> "4"
                     binding.grade3.isChecked -> "3"
@@ -136,8 +141,8 @@ class AddSubjectActivity : AppCompatActivity() {
                     }
                 }
             }
-            gradeType == "зачёт" -> {
-                grade = when {
+            binding.rbCredit.isChecked -> {
+                when {
                     binding.creditPassed.isChecked -> "Зачтено"
                     binding.creditFailed.isChecked -> "Не зачтено"
                     else -> {
@@ -146,16 +151,14 @@ class AddSubjectActivity : AppCompatActivity() {
                     }
                 }
             }
-            gradeType == "практика" -> {
-                grade = when {
+            else -> {
+                when {
                     binding.practiceGrade5.isChecked -> "5"
                     binding.practiceGrade4.isChecked -> "4"
                     binding.practiceGrade3.isChecked -> "3"
                     binding.practiceGrade2.isChecked -> "2"
-                    binding.practicePassed.isChecked -> "Зачтено"
-                    binding.practiceFailed.isChecked -> "Не зачтено"
                     else -> {
-                        Toast.makeText(this, "Выберите результат практики", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "Выберите оценку за практику", Toast.LENGTH_SHORT).show()
                         return
                     }
                 }
@@ -164,10 +167,9 @@ class AddSubjectActivity : AppCompatActivity() {
 
         val subject = Subject(
             id = if (editingSubjectId != -1) editingSubjectId else 0,
-            userId = currentUserId,
-            semester = currentSemester,
             name = name,
             teacher = teacher,
+            semester = currentSemester,
             gradeType = gradeType,
             grade = grade
         )

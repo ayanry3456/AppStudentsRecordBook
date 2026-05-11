@@ -24,6 +24,7 @@ class RegisterActivity : AppCompatActivity() {
             val login = binding.etRegisterLogin.text.toString().trim()
             val password = binding.etRegisterPassword.text.toString().trim()
             val confirmPassword = binding.etConfirmPassword.text.toString().trim()
+            val isStudent = binding.rbStudent.isChecked
 
             if (login.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
                 Toast.makeText(this, "Заполните все поля", Toast.LENGTH_SHORT).show()
@@ -40,11 +41,20 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            val role = if (isStudent) "student" else "teacher"
             val passwordHash = password
-            val success = dbHelper.registerUser(login, passwordHash)
+
+            val success = dbHelper.registerUser(
+                login = login,
+                passwordHash = passwordHash,
+                role = role,
+                fullName = "",
+                groupName = ""
+            )
 
             if (success) {
-                Toast.makeText(this, "Регистрация успешна! Теперь войдите", Toast.LENGTH_LONG).show()
+                val roleText = if (role == "teacher") "Преподаватель" else "Студент"
+                Toast.makeText(this, "$roleText успешно зарегистрирован!", Toast.LENGTH_LONG).show()
                 finish()
             } else {
                 Toast.makeText(this, "Пользователь с таким логином уже существует", Toast.LENGTH_SHORT).show()
