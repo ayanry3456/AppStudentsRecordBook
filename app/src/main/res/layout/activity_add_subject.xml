@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#4D55F6">
+    android:background="#4D55F6"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp"
-        tools:ignore="ExtraText">
+        android:padding="24dp">
 
         <TextView
             android:id="@+id/tvTitle"
@@ -20,9 +19,9 @@
             android:textColor="#FFFFFF"
             android:textSize="28sp"
             android:textStyle="bold"
-            android:layout_marginBottom="24dp"
-            android:layout_gravity="center" />
->
+            android:layout_gravity="center"
+            android:layout_marginBottom="24dp" />
+
         <EditText
             android:id="@+id/etName"
             android:layout_width="match_parent"
@@ -52,14 +51,14 @@
             android:layout_height="wrap_content"
             android:text="Тип аттестации:"
             android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:layout_marginBottom="12dp" />
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
 
         <RadioGroup
             android:id="@+id/rgGradeType"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
+            android:orientation="vertical"
             android:layout_marginBottom="24dp">
 
             <RadioButton
@@ -68,8 +67,8 @@
                 android:layout_height="wrap_content"
                 android:text="Экзамен"
                 android:textColor="#FFFFFF"
-                android:textSize="18sp"
-                android:layout_marginEnd="24dp" />
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp" />
 
             <RadioButton
                 android:id="@+id/rbCredit"
@@ -77,8 +76,8 @@
                 android:layout_height="wrap_content"
                 android:text="Зачёт"
                 android:textColor="#FFFFFF"
-                android:textSize="18sp"
-                android:layout_marginEnd="24dp" />
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp" />
 
             <RadioButton
                 android:id="@+id/rbPractice"
@@ -86,7 +85,16 @@
                 android:layout_height="wrap_content"
                 android:text="Практика"
                 android:textColor="#FFFFFF"
-                android:textSize="18sp" />
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp" />
+
+            <RadioButton
+                android:id="@+id/rbCourseWork"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Курсовой проект"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp" />
 
         </RadioGroup>
 
@@ -95,8 +103,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="24dp"
-            android:visibility="gone">
+            android:visibility="gone"
+            android:layout_marginBottom="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -156,8 +164,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="24dp"
-            android:visibility="gone">
+            android:visibility="gone"
+            android:layout_marginBottom="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -199,13 +207,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginBottom="24dp"
-            android:visibility="gone">
+            android:visibility="gone"
+            android:layout_marginBottom="24dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Результат практики:"
+                android:text="Оценка за практику:"
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
                 android:layout_marginBottom="8dp" />
@@ -249,23 +257,67 @@
                     android:layout_height="wrap_content"
                     android:text="2"
                     android:textColor="#FFFFFF"
-                    android:textSize="18sp"
-                    android:layout_marginEnd="24dp" />
+                    android:textSize="18sp" />
+
+            </RadioGroup>
+
+        </LinearLayout>
+
+        <!-- Блок для курсового проекта (оценки 2-5) -->
+        <LinearLayout
+            android:id="@+id/llCourseWorkResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Оценка за курсовой проект:"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp" />
+
+            <RadioGroup
+                android:id="@+id/rgCourseWorkResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
                 <RadioButton
-                    android:id="@+id/practicePassed"
+                    android:id="@+id/courseWorkGrade5"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Зачтено"
+                    android:text="5"
                     android:textColor="#FFFFFF"
                     android:textSize="18sp"
                     android:layout_marginEnd="24dp" />
 
                 <RadioButton
-                    android:id="@+id/practiceFailed"
+                    android:id="@+id/courseWorkGrade4"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Не зачтено"
+                    android:text="4"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:layout_marginEnd="24dp" />
+
+                <RadioButton
+                    android:id="@+id/courseWorkGrade3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="3"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:layout_marginEnd="24dp" />
+
+                <RadioButton
+                    android:id="@+id/courseWorkGrade2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2"
                     android:textColor="#FFFFFF"
                     android:textSize="18sp" />
 
@@ -279,10 +331,10 @@
             android:layout_height="wrap_content"
             android:text="Сохранить"
             android:textColor="#FFFFFF"
-            android:textSize="22sp"
+            android:textSize="18sp"
             android:paddingVertical="14dp"
             android:background="@drawable/rounded_button"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="16dp" />
 
         <Button
             android:id="@+id/btnDelete"
@@ -290,10 +342,23 @@
             android:layout_height="wrap_content"
             android:text="Удалить"
             android:textColor="#FFFFFF"
-            android:textSize="22sp"
+            android:textSize="18sp"
             android:paddingVertical="14dp"
             android:background="@drawable/rounded_button"
+            android:layout_marginBottom="16dp"
             android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Назад"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:paddingHorizontal="40dp"
+            android:paddingVertical="10dp"
+            android:background="@drawable/rounded_button" />
 
     </LinearLayout>
 

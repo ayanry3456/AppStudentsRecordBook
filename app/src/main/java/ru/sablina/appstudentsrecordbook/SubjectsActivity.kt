@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import ru.sablina.appstudentsrecordbook.adapter.SubjectsAdapter
 import ru.sablina.appstudentsrecordbook.data.DatabaseHelper
 import ru.sablina.appstudentsrecordbook.databinding.ActivitySubjectsBinding
-import ru.sablina.appstudentsrecordbook.utils.ThemeManager
 
 class SubjectsActivity : AppCompatActivity() {
 
@@ -24,7 +23,6 @@ class SubjectsActivity : AppCompatActivity() {
     private var selectedSubjectId: Int = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        ThemeManager.applyTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivitySubjectsBinding.inflate(layoutInflater)
         setContentView(binding.root)

@@ -4,14 +4,12 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import ru.sablina.appstudentsrecordbook.databinding.ActivitySemesterBinding
-import ru.sablina.appstudentsrecordbook.utils.ThemeManager
 
 class SemesterActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySemesterBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        ThemeManager.applyTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivitySemesterBinding.inflate(layoutInflater)
         setContentView(binding.root)

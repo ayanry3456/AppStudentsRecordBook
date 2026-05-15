@@ -9,36 +9,12 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/text_settings"
+        android:text="Настройки"
         android:textColor="#FFFFFF"
         android:textSize="28sp"
         android:textStyle="bold"
-        android:layout_marginBottom="32dp"
-        android:layout_gravity="center" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Тема оформления"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="8dp" />
-
-    <Spinner
-        android:id="@+id/spinnerTheme"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:background="@drawable/spinner_background"
-        android:minHeight="48dp"
-        android:padding="12dp" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#5D66F7"
-        android:layout_marginVertical="16dp" />
+        android:layout_gravity="center"
+        android:layout_marginBottom="32dp" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -79,7 +55,7 @@
         android:layout_height="wrap_content"
         android:text="Выйти из аккаунта"
         android:textColor="#FFFFFF"
-        android:textSize="15sp"
+        android:textSize="18sp"
         android:paddingVertical="14dp"
         android:paddingHorizontal="32dp"
         android:background="@drawable/rounded_button"
@@ -97,7 +73,7 @@
         android:layout_gravity="center_horizontal"
         android:text="Назад"
         android:textColor="#FFFFFF"
-        android:textSize="15sp"
+        android:textSize="18sp"
         android:paddingHorizontal="40dp"
         android:paddingVertical="10dp"
         android:background="@drawable/rounded_button"

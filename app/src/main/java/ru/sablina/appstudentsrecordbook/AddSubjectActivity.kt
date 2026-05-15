@@ -8,7 +8,6 @@ import androidx.appcompat.app.AppCompatActivity
 import ru.sablina.appstudentsrecordbook.data.DatabaseHelper
 import ru.sablina.appstudentsrecordbook.data.Subject
 import ru.sablina.appstudentsrecordbook.databinding.ActivityAddSubjectBinding
-import ru.sablina.appstudentsrecordbook.utils.ThemeManager
 
 class AddSubjectActivity : AppCompatActivity() {
 
@@ -19,7 +18,6 @@ class AddSubjectActivity : AppCompatActivity() {
     private var currentSemester: Int = 1
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        ThemeManager.applyTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityAddSubjectBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -45,16 +43,25 @@ class AddSubjectActivity : AppCompatActivity() {
                     binding.llGrade.visibility = View.VISIBLE
                     binding.llCreditResult.visibility = View.GONE
                     binding.llPracticeResult.visibility = View.GONE
+                    binding.llCourseWorkResult.visibility = View.GONE
                 }
                 R.id.rbCredit -> {
                     binding.llGrade.visibility = View.GONE
                     binding.llCreditResult.visibility = View.VISIBLE
                     binding.llPracticeResult.visibility = View.GONE
+                    binding.llCourseWorkResult.visibility = View.GONE
                 }
                 R.id.rbPractice -> {
                     binding.llGrade.visibility = View.GONE
                     binding.llCreditResult.visibility = View.GONE
                     binding.llPracticeResult.visibility = View.VISIBLE
+                    binding.llCourseWorkResult.visibility = View.GONE
+                }
+                R.id.rbCourseWork -> {
+                    binding.llGrade.visibility = View.GONE
+                    binding.llCreditResult.visibility = View.GONE
+                    binding.llPracticeResult.visibility = View.GONE
+                    binding.llCourseWorkResult.visibility = View.VISIBLE
                 }
             }
         }
@@ -65,6 +72,9 @@ class AddSubjectActivity : AppCompatActivity() {
 
         binding.btnDelete.setOnClickListener {
             deleteSubject()
+        }
+        binding.btnBack.setOnClickListener {
+            finish()
         }
     }
 
@@ -101,6 +111,15 @@ class AddSubjectActivity : AppCompatActivity() {
                         "2" -> binding.practiceGrade2.isChecked = true
                     }
                 }
+                "курсовой проект" -> {
+                    binding.rbCourseWork.isChecked = true
+                    when (subject.grade) {
+                        "5" -> binding.courseWorkGrade5.isChecked = true
+                        "4" -> binding.courseWorkGrade4.isChecked = true
+                        "3" -> binding.courseWorkGrade3.isChecked = true
+                        "2" -> binding.courseWorkGrade2.isChecked = true
+                    }
+                }
             }
         }
     }
@@ -122,6 +141,7 @@ class AddSubjectActivity : AppCompatActivity() {
             binding.rbExam.isChecked -> "экзамен"
             binding.rbCredit.isChecked -> "зачёт"
             binding.rbPractice.isChecked -> "практика"
+            binding.rbCourseWork.isChecked -> "курсовой проект"
             else -> {
                 Toast.makeText(this, "Выберите тип аттестации", Toast.LENGTH_SHORT).show()
                 return
@@ -151,7 +171,7 @@ class AddSubjectActivity : AppCompatActivity() {
                     }
                 }
             }
-            else -> {
+            binding.rbPractice.isChecked -> {
                 when {
                     binding.practiceGrade5.isChecked -> "5"
                     binding.practiceGrade4.isChecked -> "4"
@@ -159,6 +179,18 @@ class AddSubjectActivity : AppCompatActivity() {
                     binding.practiceGrade2.isChecked -> "2"
                     else -> {
                         Toast.makeText(this, "Выберите оценку за практику", Toast.LENGTH_SHORT).show()
+                        return
+                    }
+                }
+            }
+            else -> {
+                when {
+                    binding.courseWorkGrade5.isChecked -> "5"
+                    binding.courseWorkGrade4.isChecked -> "4"
+                    binding.courseWorkGrade3.isChecked -> "3"
+                    binding.courseWorkGrade2.isChecked -> "2"
+                    else -> {
+                        Toast.makeText(this, "Выберите оценку за курсовой проект", Toast.LENGTH_SHORT).show()
                         return
                     }
                 }
@@ -187,6 +219,7 @@ class AddSubjectActivity : AppCompatActivity() {
             Toast.makeText(this, "Ошибка при сохранении", Toast.LENGTH_SHORT).show()
         }
     }
+
 
     private fun deleteSubject() {
         AlertDialog.Builder(this)

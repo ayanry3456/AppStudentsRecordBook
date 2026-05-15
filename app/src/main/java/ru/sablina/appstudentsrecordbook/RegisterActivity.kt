@@ -5,7 +5,6 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import ru.sablina.appstudentsrecordbook.data.DatabaseHelper
 import ru.sablina.appstudentsrecordbook.databinding.ActivityRegisterBinding
-import ru.sablina.appstudentsrecordbook.utils.ThemeManager
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -13,7 +12,6 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var dbHelper: DatabaseHelper
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        ThemeManager.applyTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
